@@ -19,7 +19,14 @@
 - Dealing with fewer than 5 players fills the seats with bots, marked 🤖.
 
 ## Telegram
-Host the server behind HTTPS and set that URL as the bot's Mini App URL.
+The Cloudflare Worker deployment serves the game over HTTPS and supports its WebSocket multiplayer server.
+
+1. Install Node.js and run `npm install`.
+2. Run `npx wrangler@4 login` and authenticate with your Cloudflare account.
+3. Run `npm run build:cloudflare` and `npx wrangler@4 deploy`.
+4. Use the `workers.dev` URL printed by Wrangler as your bot's Main Mini App URL in @BotFather.
+
+The Cloudflare Worker keeps active rooms in memory, so a deployment or instance restart ends those games. Leaderboard results are saved in Durable Object storage.
 
 ## Not done yet
 Telegram initData verification, reconnecting, joining mid-hand, rate limits, Telegram Stars, boss ladder, Steamworks, installer packaging.

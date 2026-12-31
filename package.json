@@ -1,4 +1,4 @@
 {"name":"cross-cut-holdem","version":"0.1.0","type":"module","private":true,
-"scripts":{"build":"tsc","start":"npm run build && node dist/server/index.js","test":"npm run build && node --test dist/test/engine.test.js","desktop":"electron desktop/main.cjs"},
+"scripts":{"build":"tsc","build:cloudflare":"npm run build && mkdir -p public && cp client/index.html public/index.html && cp dist/client/main.js public/main.js","start":"npm run build && node dist/server/index.js","test":"npm run build && node --test dist/test/engine.test.js","desktop":"electron desktop/main.cjs"},
 "dependencies":{"ws":"^8.18.0"},
 "devDependencies":{"typescript":"~5.6.3","@types/node":"^22.0.0","@types/ws":"^8.5.0"}}
