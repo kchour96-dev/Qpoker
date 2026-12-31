@@ -23,7 +23,7 @@ The Cloudflare Worker deployment serves the game over HTTPS and supports its Web
 
 1. Install Node.js and run `npm install`.
 2. Run `npx wrangler@4 login` and authenticate with your Cloudflare account.
-3. Run `npm run build:cloudflare` and `npx wrangler@4 deploy`.
+3. Run `npm run build` and `npx wrangler@4 deploy`. The build creates the `public/` assets directory required by Workers.
 4. Use the `workers.dev` URL printed by Wrangler as your bot's Main Mini App URL in @BotFather.
 
 The Cloudflare Worker keeps active rooms in memory, so a deployment or instance restart ends those games. Leaderboard results are saved in Durable Object storage.
