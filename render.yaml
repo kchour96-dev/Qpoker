@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: cross-cut-holdem
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node dist/server/index.js
